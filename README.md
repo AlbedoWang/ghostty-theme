@@ -80,6 +80,8 @@ ghostty +show-config | grep -E '^(theme|background-image|font-family) ='
 
 下表按 0xProto Nerd Font Mono 的字体数据和 Ghostty 的[字符格取整方式](https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/font/Metrics.zig#L265-L266)估算，适用于 2 倍显示缩放且没有额外调整字符格的情况。
 
+本仓库设置了 `adjust-cell-width = -1`，格宽比表中数值少 1 px。使用 15 pt 时，预计每格宽 18 px，行高保持不变。
+
 | Nerd Fonts 版本 | 14 pt（宽 × 高） | 15 pt（宽 × 高） |
 | --- | --- | --- |
 | 3.1.0 | 17 × 34 px | 19 × 36 px |

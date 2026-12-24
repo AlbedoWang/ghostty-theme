@@ -75,6 +75,7 @@ palette = 8=#605f5a
 
 font-family = 0xProto Nerd Font Mono
 font-size = 15
+adjust-cell-width = -1
 
 # iTerm: Blinking Cursor = off
 cursor-style-blink = false
