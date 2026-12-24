@@ -1,0 +1,112 @@
+# Ghostty config — migrated from iTerm2 "Default" profile
+# Docs: https://ghostty.org/docs/config/reference
+# Reload with Cmd+Shift+, (some options, e.g. background-opacity, need a full restart)
+
+# ---------------------------------------------------------------------------
+# Background: translucent + blur (active)
+# ---------------------------------------------------------------------------
+# NOTE: changing background-opacity needs a full restart (Cmd+Q), not reload.
+
+# Background color (the veil mixed over the image) comes from the theme in the
+# Colors section below (Claude Ivory: cream #faf9f5, claude.ai's light page).
+# Earlier veils: Catppuccin Mocha #1e1e2e, iTerm-era #1e2228 (iTerm #15191f).
+
+# 0.95: only 5% of whatever is behind the window bleeds through. With the cream
+# veil, a dark window/desktop behind Ghostty would otherwise tint it gray
+# (at 0.90 a black backdrop turns #faf9f5 into #e1e0dc). Was 0.90 with the
+# dark veil.
+background-opacity = 0.95
+# Classic blur (20 = default intensity) so the background image still renders.
+# NOTE: macos-glass-regular / macos-glass-clear (macOS 26 Liquid Glass) can NOT
+# be combined with background-image in Ghostty 1.3.1: with glass, the renderer
+# sets the background alpha to 0 (src/renderer/generic.zig) and the image
+# shader multiplies the image by that alpha (bg_image_fragment), so the image
+# disappears. Use glass only after commenting out background-image below.
+background-blur = 20
+
+# Also make cells with an explicit background (nvim, tmux) translucent
+background-opacity-cells = true
+
+# ---------------------------------------------------------------------------
+# Background: iTerm image, layered on top of the glass (active)
+# ---------------------------------------------------------------------------
+# Image + background color are mixed first (by background-image-opacity), then
+# the result is made translucent by background-opacity. With 0.20 / 0.95:
+#   ~19% image, ~76% cream veil, ~5% blurred desktop.
+# Liquid Glass only (no image): comment out background-image below and set
+#   background-blur = macos-glass-regular above.
+# Image only (iTerm look, no glass): set background-opacity = 1 above.
+
+# iTerm: Background Image = ~/Downloads/BackGround.jpeg (copied here so it
+# doesn't break if Downloads is cleaned up)
+background-image = background.jpeg
+
+# iTerm: Image Mode "Scale to Fill" -> keep aspect ratio, cover the window
+background-image-fit = cover
+background-image-position = center
+
+# 0.20 = 80% cream veil over the image (iTerm Blend 0.18 was 0.82).
+# Higher = more visible image but less readable text. Black text stays >10:1
+# even over the darkest parts (hair, leaves); colored and gray text suffer
+# first (see palette 8 below).
+background-image-opacity = 0.20
+
+# ---------------------------------------------------------------------------
+# Colors: Claude Ivory (custom theme in ~/.config/ghostty/themes/Claude Ivory;
+# claude.ai light colors: cream #faf9f5, ink #141413, clay #d97757; sets
+# background, foreground, cursor, selection and palette 0-15)
+# ---------------------------------------------------------------------------
+# No bold-color: bold text keeps its own color (just heavier), instead of
+# jumping to the bright palette (which made the robbyrussell prompt neon).
+# Previous configs: config.ghostty.bak-catppuccin (Catppuccin Mocha),
+# config.ghostty.bak-iterm-colors (iTerm colors).
+
+theme = Claude Ivory
+
+# Bright black = the "dim gray" many CLIs use (zsh-autosuggestions, git hints,
+# comments). The theme's #73726c is 4.6:1 on plain cream but only ~3:1 over
+# the image's dark parts, so it's darkened: ~5:1 over typical image areas,
+# ~4:1 over the darkest 1%; still clearly lighter than the #141413 text.
+palette = 8=#605f5a
+
+# ---------------------------------------------------------------------------
+# Font (same as iTerm)
+# ---------------------------------------------------------------------------
+
+font-family = 0xProto Nerd Font Mono
+font-size = 15
+
+# iTerm: Blinking Cursor = off
+cursor-style-blink = false
+
+# ---------------------------------------------------------------------------
+# Notifications
+# ---------------------------------------------------------------------------
+
+# Notify when a local command running >10s finishes while Ghostty is unfocused
+# (only sees the local shell: an ssh session counts as one command)
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = bell,notify
+notify-on-command-finish-after = 10s
+
+# On bell (e.g. remote `long_cmd; printf '\a'`): bounce dock icon,
+# add 🔔 to the title, and draw a border around the pane
+bell-features = attention,title,border
+
+# ---------------------------------------------------------------------------
+# SSH
+# ---------------------------------------------------------------------------
+
+# ssh-terminfo: install xterm-ghostty terminfo on remote hosts on first connect
+#   (cached; inspect with `ghostty +ssh-cache`)
+# ssh-env: otherwise fall back to TERM=xterm-256color + COLORTERM=truecolor
+# Features not listed here (cursor, title, path) keep their defaults.
+shell-integration-features = ssh-env,ssh-terminfo
+
+# OSC 52: let remote nvim/tmux copy into the Mac clipboard (default, made
+# explicit); ask before a program may read the clipboard
+clipboard-write = allow
+clipboard-read = ask
+
+# ~100MB scrollback per terminal (default ~10MB); allocated lazily
+scrollback-limit = 100000000

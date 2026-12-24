@@ -1,0 +1,27 @@
+# Claude Ivory — cream/ivory light theme in Claude's colors (claude.ai light palette:
+# ivory #faf9f5, ink #141413, clay #d97757). palette 9 = clay, so the orange
+# prompt symbol and Claude Code's light-ansi accent use it.
+
+background = #faf9f5
+foreground = #141413
+cursor-color = #d97757
+cursor-text = #faf9f5
+selection-background = #f3dcd2
+selection-foreground = #141413
+
+palette = 0=#141413
+palette = 1=#b53333
+palette = 2=#2f7613
+palette = 3=#875a08
+palette = 4=#1b67b2
+palette = 5=#5645a1
+palette = 6=#b5532f
+palette = 7=#e8e6dc
+palette = 8=#73726c
+palette = 9=#d97757
+palette = 10=#3d7f1f
+palette = 11=#a8741a
+palette = 12=#2c74c4
+palette = 13=#7262c4
+palette = 14=#c6613f
+palette = 15=#ffffff
