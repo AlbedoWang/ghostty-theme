@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+import fcntl
+import struct
+import sys
+import termios
+
+if not sys.stdin.isatty():
+    sys.exit("请在 Ghostty 窗口中直接运行 ./grid。")
+
+size = fcntl.ioctl(sys.stdin, termios.TIOCGWINSZ, bytes(8))
+rows, cols, width, height = struct.unpack("HHHH", size)
+if not all((rows, cols, width, height)):
+    sys.exit("终端未提供完整尺寸，请在本机 Ghostty 中退出 tmux 或 SSH 后重试。")
+
+print(f"{cols} 列 × {rows} 行，终端 {width} × {height} px")
+print(f"每格约 {width / cols:.2f} × {height / rows:.2f} px（宽 × 高）")

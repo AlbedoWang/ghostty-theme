@@ -73,3 +73,16 @@ ghostty +show-config | grep -E '^(theme|background-image|font-family) ='
 ```
 
 如果颜色或背景与预期不同，按 [Ghostty 的加载顺序](https://ghostty.org/docs/config#file-location) 检查是否还有旧的 `config` 文件或其他配置。若提示找不到主题，请检查[主题目录](https://ghostty.org/docs/features/theme#file-location)中的文件名是否为 `Claude Ivory`，中间有空格，末尾没有扩展名。
+
+### 检查字符间距和行高
+
+在要检查的 Ghostty 窗口里，直接从仓库目录运行 `./grid`（需要 Python 3）。请在本机 shell 运行，避开 tmux 和 SSH。脚本只读取终端尺寸，用像素宽高分别除以列数和行数。窗口边缘的留白会让结果略大于实际字符格。
+
+下表按 0xProto Nerd Font Mono 的字体数据和 Ghostty 的[字符格取整方式](https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/font/Metrics.zig#L265-L266)估算，适用于 2 倍显示缩放且没有额外调整字符格的情况。
+
+| Nerd Fonts 版本 | 14 pt（宽 × 高） | 15 pt（宽 × 高） |
+| --- | --- | --- |
+| 3.1.0 | 17 × 34 px | 19 × 36 px |
+| 3.5.1 | 17 × 44 px | 19 × 47 px |
+
+如果每格同样宽、行数却变少了，先看行高。比如在 15 pt 下，这两个版本的英文字符都占 19 px 宽，行高相差约 11 px。
